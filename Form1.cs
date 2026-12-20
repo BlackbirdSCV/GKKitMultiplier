@@ -6,6 +6,7 @@ namespace GKKitMultiplier;
 public partial class Form1 : Form
 {
     private readonly WebView2 web = new WebView2();
+    private byte[]? original;
     public Form1()
     {
         InitializeComponent();
@@ -34,6 +35,17 @@ public partial class Form1 : Form
             string carpeta = Path.Combine(AppContext.BaseDirectory, "files");
             Directory.CreateDirectory(carpeta);
             string destino = Path.Combine(carpeta, "player.lua");
+
+            if (original == null && File.Exists(destino))
+            {
+               original = File.ReadAllBytes(destino);
+            }
+
+            if (original != null)
+            {
+                File.WriteAllBytes(destino + ".bak", original);
+            }
+
             File.WriteAllText(destino, contenido);
 
             web.CoreWebView2.PostWebMessageAsJson("{\"type\":\"saved\"}");
