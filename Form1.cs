@@ -7,12 +7,18 @@ public partial class Form1 : Form
 {
     private readonly WebView2 web = new WebView2();
     private byte[]? original;
+    private bool hayCambios;
     public Form1()
     {
         InitializeComponent();
+        Text = "GK Kit Multiplier";
+        ClientSize = new Size(1280, 800);
+        MinimumSize = new Size(900, 600);
+        StartPosition = FormStartPosition.CenterScreen;
         web.Dock = DockStyle.Fill;
         Controls.Add(web);
         Load += Form1_Load;
+        FormClosing += Form1_FormClosing;
     }
 
     private async void Form1_Load(object? sender, EventArgs e)
@@ -47,12 +53,17 @@ public partial class Form1 : Form
             }
 
             File.WriteAllText(destino, contenido);
-
+            hayCambios = false;
             web.CoreWebView2.PostWebMessageAsJson("{\"type\":\"saved\"}");
         }
         else if (tipo == "ready")
         {
             EnviarArchivos();
+        }
+
+        else if (tipo == "dirty")
+        {
+            hayCambios = true;
         }
     }
 
@@ -75,5 +86,24 @@ public partial class Form1 : Form
         }
 
         web.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(new { type = "files", files = lista }));
+    }
+
+    private void Form1_FormClosing(object? sender, FormClosingEventArgs e)
+    {
+        if (!hayCambios)
+        {
+            return;
+        }
+
+        DialogResult respuesta = MessageBox.Show(
+            "Hay cambios sin guardar. ¿Cerrar de todas formas?",
+            "GK Kit Multiplier",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Warning);
+
+        if (respuesta == DialogResult.No)
+        {
+            e.Cancel = true;
+        }
     }
 }
