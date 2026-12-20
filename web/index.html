@@ -1,0 +1,255 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GK Kit Multiplier</title><style>
+:root{color-scheme:light;--f:#fff;--p:#f6f5f3;--t:#171412;--s:#645d57;--r:#d9d4ce;--c:#8f8780;--n:#ff8c1a;--nt:#1d0f00;--a:#b04403;--ab:#ffe9d3;--m:#b3261e;--in:#fff}
+[data-tema=dark]{color-scheme:dark;--f:#181614;--p:#211e1b;--t:#f1ece6;--s:#aaa199;--r:#3a3530;--c:#6f675f;--n:#ff8c1a;--nt:#1d0f00;--a:#ffab5c;--ab:#42290f;--m:#ff8b80;--in:#24211e}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--f);color:var(--t);font:15px/1.4 "Segoe UI",Inter,system-ui,sans-serif;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--a);outline-offset:1px}[hidden]{display:none!important}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--r);flex-wrap:wrap}h1{font-size:20px;margin:0 6px 0 0;font-weight:750;letter-spacing:-.01em}
+.b{background:var(--in);border:1px solid var(--r);border-radius:5px;padding:5px 13px;white-space:nowrap}.b:hover:not(:disabled){border-color:var(--c)}.b:disabled{opacity:.45;cursor:not-allowed}.pri{background:var(--n);border-color:var(--n);color:var(--nt);font-weight:600}
+#est{color:var(--s);font-size:13.5px;flex:1;min-width:150px}#est b{color:var(--a)}
+#av{padding:8px 16px;background:var(--ab);border-bottom:1px solid var(--r)}#av:empty{display:none}
+#carga{flex:1;overflow:auto;padding:34px 18px}#zona{max-width:700px;margin:auto;border:2px dashed var(--c);border-radius:8px;padding:30px;text-align:center}body.sobre #zona{border-color:var(--n);background:var(--ab)}#zona h2{margin:0;font-size:22px}#zona p{margin:6px 0 18px;color:var(--s)}
+.arch{list-style:none;margin:24px 0 0;padding:0;text-align:left;border-top:1px solid var(--r)}.arch li{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:9px 4px;border-bottom:1px solid var(--r)}.arch span{color:var(--s)}.arch .ok span{color:var(--a);font-weight:600}
+#app{flex:1;min-height:0;display:grid;grid-template-columns:252px minmax(0,1fr)}
+#lado{border-right:1px solid var(--r);display:flex;flex-direction:column;min-height:0;padding:12px 0 12px 16px}#lado .fil{padding-right:14px}#busca{width:100%}.ck{display:inline-flex;gap:6px;align-items:center}
+.li{overflow:auto;min-height:0}.li button{display:flex;width:100%;gap:7px;align-items:center;text-align:left;background:none;border:0;padding:3px 8px;border-radius:0}.li button:hover{background:var(--p)}.li button[aria-current=true]{background:var(--n);color:var(--nt)}.li span{flex:1;overflow-wrap:anywhere}.li em{font-style:normal;font-size:12.5px;color:var(--s)}.li [aria-current=true] em{color:inherit}.li i,.mini{width:12px;height:12px;border:1px solid #0005;flex:none;display:inline-block}.li p{color:var(--s);margin:6px 8px}
+#lista{flex:1;margin:8px 0;border-bottom:1px solid var(--r)}#partes{max-height:46%}#partes .mas{color:var(--a);font-weight:600}
+main{overflow:auto;padding:0 20px 30px;min-width:0}.tit{position:sticky;top:0;background:var(--f);z-index:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--r)}.tit h2{font-size:18px;margin:0;flex:1;min-width:200px;font-weight:700}
+section{border-bottom:1px solid var(--r);padding:13px 0 15px}section:last-child{border:0}h3{font-size:12.5px;letter-spacing:.03em;margin:0 0 7px;text-transform:uppercase;font-weight:700}section p,.ay{margin:0 0 10px;color:var(--s);max-width:78ch}section p b{color:var(--t)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:10px 18px}.g>label,.g>div{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+input[type=text],input[type=number],input[type=search],select{background:var(--in);border:1px solid var(--c);border-radius:3px;padding:3px 6px;min-height:28px}input[type=number]{width:84px}.g select,.g input[type=text]{max-width:170px}input[type=checkbox]{accent-color:var(--n);width:15px;height:15px;margin:0}
+.hx{display:flex;gap:5px;align-items:center}.hx input[type=color]{width:36px;height:28px;padding:0;border:1px solid var(--c);border-radius:3px;background:none}.hx input[type=color]::-webkit-color-swatch-wrapper{padding:0}.hx input[type=color]::-webkit-color-swatch{border:0}.hx input[type=text]{width:82px}
+.ch{display:flex;flex-wrap:wrap;gap:6px}.ch label,.ch button{display:flex;align-items:center;gap:6px;border:1px solid var(--r);border-radius:4px;padding:3px 9px 3px 6px;background:var(--in);cursor:pointer}.ch label:hover,.ch button:hover{border-color:var(--c)}.ch i{width:15px;height:15px;border:1px solid #0005}.ch input{position:absolute;opacity:0}.ch label:has(:checked){background:var(--n);border-color:var(--n);color:var(--nt)}.ch label:has(:focus-visible){outline:2px solid var(--a);outline-offset:1px}
+.tabs{display:flex;flex-wrap:wrap;gap:0;margin:12px 0 0;border-bottom:1px solid var(--r)}.tabs button{background:none;border:0;padding:6px 14px;border-bottom:3px solid transparent;color:var(--s)}.tabs button[aria-selected=true]{border-color:var(--n);color:var(--t);font-weight:600}.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sub{border-top:1px solid var(--r);margin-top:12px;padding-top:11px}
+.unis{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}.uni{background:var(--in);border:1px solid var(--r);border-radius:5px;padding:9px;text-align:center}.uni:hover{border-color:var(--c)}.uni[aria-expanded=true]{border-color:var(--n);box-shadow:inset 0 0 0 1px var(--n)}.uni svg,.cam{width:56px;display:block;margin:0 auto 3px}.uni b{display:block;font-weight:600}.uni small{color:var(--s)}.uni.cor small{color:var(--a)}.edit{margin-top:14px}
+.tw{overflow-x:auto}table{border-collapse:collapse}th{text-align:left;font-weight:500;padding:4px 18px 4px 0}td{padding:4px 10px 4px 0}td input[type=text]{width:230px}#eo{color:var(--m);font-weight:600;margin-top:6px}.ley{display:flex;flex-wrap:wrap;gap:2px 18px}#res{display:flex;gap:12px;align-items:center;margin-top:12px;min-height:54px}#res .cam{margin:0;flex:none}
+@media(max-width:760px){html,body{height:auto}#app{grid-template-columns:minmax(0,1fr)}#lado{border-right:0;border-bottom:1px solid var(--r);padding-right:16px}#lista{max-height:210px}#partes{max-height:none}main{overflow:visible}}
+</style></head><body>
+<header><h1>GK Kit Multiplier</h1><button class="b" id="abre"></button><button class="b pri" id="baja" disabled></button><span id="est" aria-live="polite"></span><select id="lang" aria-label="Language"><option value="es">Español</option><option value="en">English</option></select><button class="b" id="tema"></button></header>
+<div id="av" role="alert"></div><input type="file" id="inp" multiple hidden>
+<div id="carga"><div id="zona"></div></div>
+<div id="app" hidden><div id="lado"><div class="fil"><input id="busca" type="search"><label class="ck"><input type="checkbox" id="mios"><span id="miosT"></span></label></div><div id="lista" class="li"></div><div id="partes" class="li"></div></div><main id="m"></main></div>
+<script>const TX={es:{
+ tagline:'Varias camisetas de arquero por club para FC 26',open:'Abrir',save:'Guardar',theme:'Tema',dark:'Oscuro',light:'Claro',
+ drop:'Arrastra aquí tus archivos',dropSub:'Todos juntos o de a uno, con el nombre que tengan. Nada se sube a internet.',pick:'Elegir archivos',loaded:'Cargado',
+ fTeamkits:'Los uniformes y sus colores. Expórtala de nuevo cada vez que la cambies.',fLua:'El original de EA o el último que guardaste aquí, que trae tu configuración.',fComp:'Opcional. Para los números en otras competiciones.',fTeams:'Opcional. Para ver el nombre de todos los clubes.',
+ search:'Buscar club o ID',onlyMine:'Solo los configurados',noClub:'Ningún club coincide.',club:'Club',
+ outfield:'Uniformes de campo',which:'Cuál sale',add:'+ Agregar arquero',off:'sin textura',
+ outfieldHelp:'El color sale de teamkits. Si alguno quedó mal, haz clic en él y márcalo tú.',fixed:'corregido',pickColors:'marca uno o más colores.',auto:'Volver al automático',clubName:'Nombre del club',
+ kits:{0:'Titular',1:'Visita',3:'Tercera',4:'Cuarta'},extra:'Extra',and:' y ',
+ newTitle:'Nuevo arquero',newHelp:'¿De qué color es la camiseta? Con eso se llenan los choques y los números, y después cambias lo que quieras.',noFree:'Ya usaste todos los números terminados en 2, hasta el 92.',usual:'La de siempre',
+ copy:'Copiar',paste:'Pegar',remove:'Quitar',copyTip:'Copia la fuente y los colores de números y nombre',copied:'Números copiados de',pasted:'Números pegados.',askRemove:n=>`¿Quitar "${n}"?`,
+ sKit:'Camiseta',label:'Nombre',kitNo:'Número de kit',collar:'Cuello',collarTip:'Modelo de cuello (jerseycollargeometrytype). Vacío: el del arquero normal.',same:'igual',shirtColor:'Color',texture:'Textura',textureIn:'Ya está en el juego',maybe42:' (puede usarlo el juego)',
+ sAvoid:'No usarla si hay un uniforme de estos colores',sNumbers:'Números y nombre',own:'Usar fuente y colores propios',ownHelp:'Desmarcado, sigue al arquero normal en todas las competiciones.',league:'Liga',font:'Fuente',fill:'Rellenar con los del club:',lightN:'Claros',darkN:'Oscuros',toAll:'Aplicar a todas',toAllDone:'Aplicado a todas las competiciones.',appliesTo:'Se usa en:',comp:'competición',
+ sShirt:'Número de la camiseta',sShorts:'Número del pantalón',sName:'Nombre del jugador',color:'Color',outline:'Borde',
+ orderHelp:'<b>En orden:</b> revisa de izquierda a derecha y usa la primera que no choque. <b>Al azar:</b> sortea entre las que no choquen; si repites un número, sale más seguido. Si chocan todas, sale la primera.',orderHelp2:'La lista general evita chocar con tu uniforme y con el del rival. La de un uniforme puntual solo mira al rival.',
+ general:'Lista general',inOrder:'En orden',random:'Al azar',noGk:n=>`Este club no tiene arquero ${n.join(' ni ')}. Agrégalo primero. Dejé la lista como estaba.`,emptyList:'La lista no puede quedar vacía. La dejé como estaba.',
+ test:'Probar un partido',rival:'Rival',wearing:'con',comes:(n,k)=>`Sale <b>${n}</b> (kit ${k}).`,draw:'Se sortea:',allClash:'Chocan todas, así que usa la primera.',
+ status:(n,m)=>`${n} clubes, ${m} con más de un arquero`,unsaved:'Cambios sin guardar',saved:'Guardado.',
+ eAnchor:'es un player.lua, pero no encuentro dónde insertar el código',eData:'su configuración guardada está dañada, empiezo de cero',eUnknown:'no lo reconozco',eHand:'Este player.lua tiene una lista ARQUEROS escrita a mano. Al guardar, la reemplazo por la de aquí.',eBuild:'No pude armar el archivo:',askReplace:'Este player.lua trae su propia configuración. ¿Reemplazo lo que tienes en pantalla?',
+ colors:{blanco:'blanco',gris:'gris',negro:'negro',rojo:'rojo',granate:'granate',naranjo:'naranjo',amarillo:'amarillo',verde:'verde',turquesa:'turquesa',celeste:'celeste',azul:'azul',morado:'morado',rosado:'rosado',cafe:'café'}
+},en:{
+ tagline:'Multiple goalkeeper kits per team for FC 26',open:'Open',save:'Save',theme:'Theme',dark:'Dark',light:'Light',
+ drop:'Drop your files here',dropSub:'All at once or one by one, whatever their names. Nothing is uploaded.',pick:'Choose files',loaded:'Loaded',
+ fTeamkits:'The kits and their colors. Export it again whenever you change it.',fLua:"EA's original or the last one you saved here, which carries your setup.",fComp:'Optional. For numbers in other competitions.',fTeams:'Optional. To show every team name.',
+ search:'Search team or ID',onlyMine:'Only teams I set up',noClub:'No team matches.',club:'Team',
+ outfield:'Outfield kits',which:'Kit selection',add:'+ Add GK kit',off:'no texture',
+ outfieldHelp:'Colors come from teamkits. If one is wrong, click it and set it yourself.',fixed:'edited',pickColors:'pick one or more colors.',auto:'Back to automatic',clubName:'Team name',
+ kits:{0:'Home',1:'Away',3:'Third',4:'Fourth'},extra:'Extra',and:' and ',
+ newTitle:'New GK kit',newHelp:'What color is the shirt? This fills in clashes and numbers, and you can change anything afterwards.',noFree:'You have used every number ending in 2, up to 92.',usual:'Default',
+ copy:'Copy',paste:'Paste',remove:'Remove',copyTip:'Copies the font and colors of numbers and name',copied:'Numbers copied from',pasted:'Numbers pasted.',askRemove:n=>`Remove "${n}"?`,
+ sKit:'Kit',label:'Name',kitNo:'Kit number',collar:'Collar',collarTip:'Collar model (jerseycollargeometrytype). Empty: same as the default GK.',same:'same',shirtColor:'Color',texture:'Texture',textureIn:'Already in the game',maybe42:' (the game may use it)',
+ sAvoid:'Skip it when a kit has these colors',sNumbers:'Numbers and name',own:'Use its own font and colors',ownHelp:'When off, it follows the default GK in every competition.',league:'League',font:'Font',fill:"Fill with the team's:",lightN:'Light',darkN:'Dark',toAll:'Apply to all',toAllDone:'Applied to every competition.',appliesTo:'Used in:',comp:'competition',
+ sShirt:'Shirt number',sShorts:'Shorts number',sName:'Player name',color:'Color',outline:'Outline',
+ orderHelp:'<b>In order:</b> goes left to right and uses the first one that does not clash. <b>Random:</b> draws among those that do not clash; repeat a number to make it more likely. If all of them clash, the first one is used.',orderHelp2:'The general list avoids clashing with both your kit and the rival. A list for one specific kit only checks the rival.',
+ general:'General list',inOrder:'In order',random:'Random',noGk:n=>`This team has no GK kit ${n.join(' or ')}. Add it first. The list was left as it was.`,emptyList:'The list cannot be empty. It was left as it was.',
+ test:'Try a match',rival:'Rival',wearing:'wearing',comes:(n,k)=>`<b>${n}</b> is used (kit ${k}).`,draw:'Random draw:',allClash:'All of them clash, so the first one is used.',
+ status:(n,m)=>`${n} teams, ${m} with extra GK kits`,unsaved:'Unsaved changes',saved:'Saved.',
+ eAnchor:'is a player.lua, but I cannot find where to insert the code',eData:'its saved setup is damaged, starting from scratch',eUnknown:'not recognised',eHand:'This player.lua has a hand-written ARQUEROS list. Saving replaces it with the one shown here.',eBuild:'Could not build the file:',askReplace:'This player.lua carries its own setup. Replace what is on screen?',
+ colors:{blanco:'white',gris:'grey',negro:'black',rojo:'red',granate:'maroon',naranjo:'orange',amarillo:'yellow',verde:'green',turquesa:'teal',celeste:'sky blue',azul:'blue',morado:'purple',rosado:'pink',cafe:'brown'}
+}};
+const COMPS={13:'Premier League',14:'Championship',60:'League One',61:'League Two',201:'FA Cup',223:'Champions League'};
+const guarda={lee(k){try{return localStorage.getItem('gkkm-'+k)}catch{return null}},pon(k,v){try{localStorage.setItem('gkkm-'+k,v)}catch{}}};
+let idioma=guarda.lee('lang')||((navigator.language||'en').toLowerCase().startsWith('es')?'es':'en');
+const t=k=>TX[idioma][k],cn=c=>TX[idioma].colors[c],cj=l=>l.map(cn).join(t('and'));
+
+const COLORES={blanco:'#f2f2f2',gris:'#9a9a9a',negro:'#1d1d1d',rojo:'#c81e2b',granate:'#6d1030',naranjo:'#ee7623',amarillo:'#f4cf1f',verde:'#1f8a4c',turquesa:'#1f8f8c',celeste:'#79b4e0',azul:'#24479b',morado:'#6b3fa0',rosado:'#ee86b3',cafe:'#6f4b2f'};
+const CLUBES={1:'Arsenal',2:'Aston Villa',5:'Chelsea',7:'Everton',8:'Leeds',9:'Liverpool',10:'Manchester City',11:'Manchester United',13:'Newcastle',14:'Nottingham Forest',18:'Tottenham',19:'West Ham',21:'Bayern',22:'Dortmund',44:'Inter',45:'Juventus',47:'Milan',52:'Roma',73:'PSG',106:'Sunderland',110:'Wolves',144:'Fulham',240:'Atletico Madrid',241:'Barcelona',243:'Real Madrid',1796:'Burnley',1799:'Crystal Palace',1808:'Brighton',1925:'Brentford',1943:'Bournemouth'};
+
+const NUM=['numero','detalle','borde'],CAMPOS=[...NUM,'nombre','nombreBorde'];
+function hsl(h){const n=parseInt(h.slice(1),16);let r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,d=M-m;let H=0,S=0;if(d){S=d/(1-Math.abs(2*l-1));H=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;H*=60}return[H,S,l,d]}
+function nombrar(hex){const[h,s,l,d]=hsl(hex);
+ if(l<.14||(l<.2&&d<.09))return'negro';
+ if(d<.085||(l>.8&&s<.35&&d<.12))return l>.72?'blanco':l<.2?'negro':'gris';
+ if(l>.88)return'blanco';
+ if(h<14||h>=335){if(h>=335&&h<345&&l>.6)return'rosado';if(l>.7)return'rosado';return l<.3?'granate':'rojo'}
+ if(h<24)return l<.32?'cafe':'naranjo';
+ if(h<40)return l<.33?'cafe':(h<33?'naranjo':'amarillo');
+ if(h<68)return l<.22?'cafe':(s<.25&&l>.6?'blanco':'amarillo');
+ if(h<158)return'verde';
+ if(h<188)return'turquesa';
+ if(h<216)return l>.45?'celeste':'azul';
+ if(h<252)return l>.66?'celeste':'azul';
+ if(h<292)return'morado';
+ return l<.25?'granate':'rosado'}
+function decodificar(buf){const b=new Uint8Array(buf);const enc=b[0]===255&&b[1]===254?'utf-16le':b[0]===254&&b[1]===255?'utf-16be':'utf-8';return new TextDecoder(enc).decode(buf).replace(/^\ufeff/,'')}
+function tabla(txt){const L=txt.split(/\r?\n/);const h=L[0].split('\t');return{cols:h,filas:L.slice(1).filter(Boolean).map(l=>{const c=l.split('\t'),o={};h.forEach((k,i)=>o[k]=c[i]);return o})}}
+const hx=(r,p)=>'#'+['r','g','b'].map(c=>(+r[p+c]).toString(16).padStart(2,'0')).join('');
+function leerKits(t){const U={};const gk={};for(const r of t.filas){const club=+r.teamtechid,tipo=+r.teamkittypetechid;if(!club||tipo<0)continue;
+  if(tipo===2){gk[club]={...coloresFila(r),tela:hx(r,'teamcolorprim')};continue}
+  if((tipo>=6&&tipo<=14)||tipo%10===2)continue;
+  const a=hx(r,'teamcolorprim'),b=hx(r,'teamcolorsec'),pa=+r.teamcolorprimpercent,pb=+r.teamcolorsecpercent;
+  const n=[nombrar(a)];if(pa+pb<=102&&pb>=18&&nombrar(b)!==n[0])n.push(nombrar(b));
+  (U[club]??={})[tipo]={hex:[a,b],auto:n}}
+ return{U,gk}}
+function coloresFila(r){return{numero:hx(r,'jerseynumbercolorprim'),detalle:hx(r,'jerseynumbercolorsec'),borde:hx(r,'jerseynumbercolorter'),nombre:hx(r,'jerseynamecolor'),nombreBorde:hx(r,'jerseynameoutlinecolor'),fuente:+r.numberfonttype||null,
+ pantalon:{numero:hx(r,'shortsnumbercolorprim'),detalle:hx(r,'shortsnumbercolorsec'),borde:hx(r,'shortsnumbercolorter'),fuente:+r.shortsnumberfonttype||null}}}
+// Numeros claros y oscuros que el club ya usa en sus uniformes de campo
+function muestras(filas){const e={cam:{},pan:{}},t=x=>hsl(x.numero)[2]>.45?'claro':'oscuro';for(const r of [...filas].sort((a,b)=>a.teamkittypetechid-b.teamkittypetechid)){if(+r.teamkittypetechid===2)continue;const{pantalon,...cam}=coloresFila(r);e.cam[t(cam)]??=cam;e.pan[t(pantalon)]??=pantalon}return e}
+function estilo(e,modo){const n=modo==='claro'?'#dcdcdc':'#0c0c0c',b=modo==='claro'?'#0c0c0c':'#dcdcdc',base={numero:n,detalle:n,borde:b};return{...base,nombre:n,nombreBorde:b,fuente:null,...e?.cam[modo],pantalon:{...base,fuente:null,...e?.pan[modo]}}}
+const agrupar=(f,k)=>f.reduce((o,r)=>((o[r[k]]??=[]).push(r),o),{});
+function leerEstilos(t){const o={};for(const[c,f]of Object.entries(agrupar(t.filas,'teamtechid')))if(+c)o[c]=muestras(f);return o}
+function leerCopas(t){const F={};for(const[c,f]of Object.entries(agrupar(t.filas,'teamtechid'))){if(!+c)continue;const comps=agrupar(f,'competitionid'),g={};
+  for(const x of Object.values(comps)){const a=x.find(r=>+r.teamkittypetechid===2);if(a){const q=g[+a.numberfonttype]??={gk:coloresFila(a),comps:[],filas:[]};q.filas.push(...x);q.comps.push(+a.competitionid)}}
+  for(const[n,v]of Object.entries(g))(F[c]??={})[n]={gk:v.gk,comps:v.comps.sort((a,b)=>a-b),...muestras(v.filas)}}return F}
+// Configuraciones guardadas antes de que existieran fuentes y pantalon por separado
+function migrar(d){for(const c of Object.values(d.arqueros)){c.orden??=c.opciones.map(o=>o.tipo);c.porKit??={};for(const o of c.opciones)for(const e of [o.normal,...Object.values(o.fuentes||{})])if(e&&!e.pantalon){e.fuente??=null;e.pantalon={...Object.fromEntries(NUM.map(k=>[k,e[k]])),fuente:null}}}return d}
+const argb=h=>'0xFF'+h.slice(1).toUpperCase();
+const campos=(c,l)=>[...(c.fuente?[`fuente = ${c.fuente}`]:[]),...l.map(k=>`${k} = ${argb(c[k])}`)].join(', ');
+const juego=(c,s)=>`{\n${s}\t${campos(c,CAMPOS)},\n${s}\tpantalon = { ${campos(c.pantalon,NUM)} },\n${s}}`;
+const asc=s=>String(s).normalize('NFD').replace(/[^\x20-\x7e]/g,'').replace(/[\[\]]/g,'');
+function bloque(datos,U,nombre,motor){
+ const usados=new Set();let A='';
+ for(const[id,c]of Object.entries(datos.arqueros)){const ops=c.opciones.filter(o=>o.activa);if(!ops.length)continue;
+  const hay=l=>l.filter(t=>ops.some(o=>o.tipo===t)),gen=hay(c.orden);
+  A+=`\t[${id}] = { -- ${asc(nombre(id))}\n\t\tazar = ${!!c.azar},\n\t\torden = { ${(gen.length?gen:ops.map(o=>o.tipo)).join(', ')} },\n`;
+  const pk=Object.entries(c.porKit||{}).filter(([,k])=>hay(k.orden).length);if(pk.length)A+=`\t\tkits = {\n${pk.map(([t,k])=>`\t\t\t[${t}] = { azar = ${!!k.azar}, orden = { ${hay(k.orden).join(', ')} } },`).join('\n')}\n\t\t},\n`;
+  for(const o of ops){o.evitar.forEach(e=>usados.add(e));
+   A+=`\t\t{ -- ${asc(o.etiqueta)}\n\t\t\ttipo = ${o.tipo},\n${Number.isInteger(o.cuello)?`\t\t\tcuello = ${o.cuello},\n`:''}\t\t\tevitar = { ${o.evitar.map(e=>`"${e}"`).join(', ')} },\n`;
+   if(o.propios){A+=`\t\t\tnormal = ${juego(o.normal,'\t\t\t')},\n`;const f=Object.entries(o.fuentes||{});if(f.length)A+=`\t\t\tfuentes = {\n${f.map(([n,c])=>`\t\t\t\t[${n}] = ${juego(c,'\t\t\t\t')},`).join('\n')}\n\t\t\t},\n`}
+   A+='\t\t},\n'}
+  A+='\t},\n'}
+ let N='';
+ for(const id of Object.keys(U)){const p=[];for(const t of Object.keys(U[id])){const c=coloresDe(datos,U,id,t);if(c.some(x=>usados.has(x)))p.push(`[${t}] = ${c.length>1?`{ ${c.map(x=>`"${x}"`).join(', ')} }`:`"${c[0]}"`}`)}
+  if(p.length)N+=`\t[${id}] = { ${p.join(', ')} },${CLUBES[id]||datos.nombres?.[id]?` -- ${asc(nombre(id))}`:''}\n`}
+ const raya='-'.repeat(74);
+ return`${raya}\n-- [MOD] ARQUEROS INICIO -- generated by GK Kit Multiplier; edit it there, not here\n${raya}\n-- [MOD-DATOS] ${JSON.stringify(datos).replace(/[\u007f-\uffff]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'))}\n\n-- Only the kits that clash with some GK kit\nlocal UNIFORMES = {\n${N}}\n\nlocal ARQUEROS = {\n${A}}\n\n${motor.trim()}\n-- [MOD] ARQUEROS FIN\n`}
+function coloresDe(datos,U,id,t){return datos.correcciones?.[id]?.[t]||U[id][t].auto}
+const LLAMADA='_elegirArquero(player) -- [MOD]',FUN='function PlayerUpdate()',ANCLA=/^([ \t]*)player\.KitNumberUnits\s*=.*$/m;
+function leerDatos(lua){const m=lua.match(/^-- \[MOD-DATOS\] (.*)$/m);return m?migrar(JSON.parse(m[1])):null}
+function limpiar(lua){let s=lua.replace(/\r\n/g,'\n');
+ s=s.replace(/-{60,}\n-- \[MOD\] ARQUEROS INICIO[\s\S]*?-- \[MOD\] ARQUEROS FIN\n+/,'');
+ s=s.replace(/(-{60,}\n)?-- \[MOD\] (ARQUEROS: CONFIGURACION|Arquero segun|PRUEBA)[\s\S]*?(?=function PlayerUpdate\(\))/,'');
+ s=s.replace(/\n\n[ \t]*-- \[MOD\] Arquero segun la camiseta del equipo\n[\s\S]*?-- \[MOD\] fin/,'');
+ return s.replace(/\n\n[ \t]*(_elegirArquero|_arqueroUnited)\(player\) -- \[MOD\]/g,'')}
+function valido(lua){return lua.includes(FUN)&&ANCLA.test(lua.replace(/\r\n/g,'\n'))}
+function armar(lua,datos,U,nombre,motor){let s=limpiar(lua);if(!valido(s))throw Error('ancla');
+ s=s.replace(FUN,()=>bloque(datos,U,nombre,motor)+'\n'+FUN).replace(ANCLA,(m,i)=>`${m}\n\n${i}${LLAMADA}`);return s.replace(/\n/g,'\r\n')}
+function simular(datos,U,club,t,riv,rt){const c=datos.arqueros[club];if(!c)return null;const act=c.opciones.filter(o=>o.activa),toma=l=>l.map(x=>act.find(o=>o.tipo===x)).filter(Boolean);
+ let pk=c.porKit?.[t],l=pk?toma(pk.orden):[];if(!l.length){pk=null;l=toma(c.orden);if(!l.length)l=act}
+ const v=[];if(!pk&&U[club]?.[t])v.push(...coloresDe(datos,U,club,t));if(U[riv]?.[rt])v.push(...coloresDe(datos,U,riv,rt));
+ const ok=l.filter(o=>!o.evitar.some(e=>v.includes(e))),n=new Map();for(const o of ok)n.set(o,(n.get(o)||0)+1);
+ return{ok,elegida:ok[0]||l[0],azar:!!(pk||c).azar&&n.size>1,partes:[...n].map(([o,k])=>[o,Math.round(k/ok.length*100)])}}
+if(typeof module!=='undefined')module.exports={COLORES,CLUBES,nombrar,decodificar,tabla,leerKits,leerCopas,leerEstilos,armar,limpiar,leerDatos,simular,coloresDe,bloque};
+
+const MOTOR="local _ultimo, _penultimo = nil, nil\t-- last two clubs seen\nlocal _eleccion = {}\t\t\t\t\t-- picks made for this match\n\nlocal function _esArquero(club, tipo)\n\tif (tipo % 10 == 2) then return true end\t-- 2, 12, 22, 32... are GK kits\n\tfor _, op in ipairs(ARQUEROS[club] or {}) do\n\t\tif (op.tipo == tipo) then return true end\n\tend\n\treturn false\nend\n\n-- The game adds 40 where alcohol/betting ads are banned (2 -> 42). Unless that\n-- number is one of your own kits, treat it as the original one.\nlocal function _tipoBase(club, tipo)\n\tif (tipo < 40 or tipo > 59) then return tipo end\n\tfor _, op in ipairs(ARQUEROS[club] or {}) do\n\t\tif (op.tipo == tipo) then return tipo end\n\tend\n\treturn tipo - 40\nend\n\nlocal function _choca(opcion, visto)\n\tif (visto == nil) then return false end\n\tlocal colores = (UNIFORMES[visto.club] or {})[visto.tipo]\n\tif (colores == nil) then return false end\n\tif (type(colores) ~= \"table\") then colores = { colores } end\n\tfor _, c in ipairs(colores) do\n\t\tfor _, e in ipairs(opcion.evitar or {}) do\n\t\t\tif (c == e) then return true end\n\t\tend\n\tend\n\treturn false\nend\n\nlocal function _pintar(player, c)\n\tlocal p = c.pantalon or c\n\tplayer.JerseyNumberColorPri = c.numero\n\tplayer.JerseyNumberColorSec = c.detalle\n\tplayer.JerseyNumberColorTer = c.borde\n\tplayer.ShortsNumberColorPri = p.numero\n\tplayer.ShortsNumberColorSec = p.detalle\n\tplayer.ShortsNumberColorTer = p.borde\n\tplayer.KitNameColor = c.nombre\n\tplayer.KitNameOutlineColor = c.nombreBorde\n\tif (c.fuente ~= nil) then player.KitNumberFont = c.fuente end\n\tif (p.fuente ~= nil) then player.ShortsNumberFont = p.fuente end\nend\n\n-- League or cup, based on the player's number font. Also recognises the font\n-- set by this script, in case the game updates the same GK twice.\nlocal function _estilo(player, op)\n\tif (op.fuentes == nil) then return op.normal end\n\tlocal actual = player.KitNumberFont\n\tif (op.fuentes[actual] ~= nil) then return op.fuentes[actual] end\n\tif (actual ~= op.normal.fuente) then\n\t\tfor _, f in pairs(op.fuentes) do\n\t\t\tif (f.fuente == actual) then return f end\n\t\tend\n\tend\n\treturn op.normal\nend\n\n-- Own random source: the game fixes the seed of math.random, so using it\n-- would give the same sequence every time the game starts.\nlocal _semilla = nil\nlocal function _sortear(n)\n\tif (_semilla == nil) then\n\t\tlocal s = math.random(1000000)\n\t\tif (type(os) == \"table\" and type(os.time) == \"function\") then\n\t\t\tlocal ok, t = pcall(os.time)\n\t\t\tif (ok and type(t) == \"number\") then s = s + t end\n\t\tend\n\t\tlocal dir = tostring({})\n\t\tfor i = 1, #dir do\n\t\t\ts = (s * 31 + string.byte(dir, i)) % 2147483647\n\t\tend\n\t\t_semilla = s % 2147483646 + 1\n\t\tfor _ = 1, 5 do _semilla = (_semilla * 16807) % 2147483647 end\n\tend\n\t_semilla = (_semilla * 16807) % 2147483647\n\treturn math.floor(_semilla / 2147483647 * n) + 1\nend\n\nlocal function _elegirArquero(player)\n\tif (player.OfficialType ~= enum.OfficialType_None) then return end\n\n\tlocal club = player.Kit\n\tlocal tipo = _tipoBase(club, player.KitType)\n\n\tif (not _esArquero(club, tipo)) then\n\t\tif (tipo == 6) then return end\t\t-- training kit\n\t\tif (_ultimo == nil or _ultimo.club ~= club or _ultimo.tipo ~= tipo) then\n\t\t\t-- A new club showed up: new match, forget previous picks\n\t\t\tif ((_ultimo == nil or _ultimo.club ~= club) and (_penultimo == nil or _penultimo.club ~= club)) then\n\t\t\t\t_eleccion = {}\n\t\t\tend\n\t\t\t-- Same club, different kit: it is playing against itself\n\t\t\t_penultimo = _ultimo\n\t\tend\n\t\t_ultimo = { club = club, tipo = tipo }\n\t\treturn\n\tend\n\n\tlocal lista = ARQUEROS[club]\n\tif (lista == nil) then return end\n\n\tlocal propio, rival = nil, nil\n\tif (_ultimo ~= nil and _ultimo.club == club) then\n\t\tpropio, rival = _ultimo, _penultimo\n\telseif (_penultimo ~= nil and _penultimo.club == club) then\n\t\tpropio, rival = _penultimo, _ultimo\n\telse\n\t\trival = _ultimo\n\tend\n\n\tlocal clave = \"x\"\n\tif (propio ~= nil) then clave = clave .. \"-\" .. propio.tipo end\n\tif (rival ~= nil) then clave = clave .. \"/\" .. rival.club .. \"-\" .. rival.tipo end\n\n\tclave = club .. clave\n\tlocal guardada = _eleccion[clave]\n\tif (guardada == nil) then\n\t\t-- A per-kit list only checks the rival; the general list checks both teams\n\t\tlocal regla, mio = lista, propio\n\t\tif (propio ~= nil and lista.kits ~= nil and lista.kits[propio.tipo] ~= nil) then\n\t\t\tregla, mio = lista.kits[propio.tipo], nil\n\t\tend\n\t\tlocal sirven, primera = {}, nil\n\t\tfor _, t in ipairs(regla.orden) do\n\t\t\tfor _, o in ipairs(lista) do\n\t\t\t\tif (o.tipo == t) then\n\t\t\t\t\tprimera = primera or o\n\t\t\t\t\tif (not _choca(o, mio) and not _choca(o, rival)) then\n\t\t\t\t\t\tsirven[#sirven + 1] = o\t\t-- repeated = more likely at random\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\t\tlocal op = sirven[1] or primera\n\t\tif (regla.azar and #sirven > 1) then\n\t\t\top = sirven[_sortear(#sirven)]\n\t\tend\n\t\tguardada = { opcion = op }\n\t\t_eleccion[clave] = guardada\n\tend\n\n\tlocal op = guardada.opcion\n\tif (op == nil) then return end\n\tif (op.tipo ~= tipo) then player.KitType = op.tipo end\n\tif (op.cuello ~= nil) then player.JerseyCollarType = op.cuello end\n\n\tif (op.normal == nil) then return end\n\tlocal estilo = op.normal\n\tif (type(pcall) == \"function\") then\n\t\tlocal ok, e = pcall(_estilo, player, op)\n\t\tif (ok and e ~= nil) then estilo = e end\n\tend\n\t_pintar(player, estilo)\nend\n";
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),HOST=window.chrome?.webview;
+let kits=false,copas={},estilos={},hayCopas=false,equipos={},lua=null,U={},gk={},sucio=false;
+let sel=11,vista='kits',ab=null,ficha='',porta=null,pr={t:'0',r:'1',rt:'0'};
+let datos={v:1,arqueros:{},correcciones:{},nombres:{}};
+const nombre=id=>datos.nombres[id]||equipos[id]||CLUBES[id]||t('club')+' '+id,tn=k=>t('kits')[k]?`${t('kits')[k]} (${k})`:t('extra')+' '+k;
+const A=()=>datos.arqueros[sel],O=()=>A()?.opciones.find(o=>'gk'+o.tipo===vista),tono=o=>o.tono||(o.tipo===2&&gk[sel]?.tela)||COLORES[o.color]||COLORES.gris;
+const cam=(a,b)=>`<svg class="cam" viewBox="0 0 64 58" aria-hidden="true"><path d="M21 4 4 13l6 15 8-3v29h28V25l8 3 6-15L43 4c-3 6-19 6-22 0Z" fill="${a}" stroke="#777" stroke-width="1.3" stroke-linejoin="round"/>${b?`<path d="M32 9c6 0 10-2 11-5l17 9-6 15-8-3v29H32Z" fill="${b}"/>`:''}</svg>`;
+const chips=(on,at)=>`<div class="ch">${Object.keys(COLORES).map(c=>`<label><input type="checkbox" ${at} value="${c}" ${on.includes(c)?'checked':''}><i style="background:${COLORES[c]}"></i>${cn(c)}</label>`).join('')}</div>`;
+const hex=(v,at,l)=>`<span class="hx"><input type="color" ${at} aria-label="${l}" value="${v}"><input type="text" ${at} aria-label="${l}, hex" maxlength="7" spellcheck="false" value="${v}"></span>`;
+const PAR={azul:['azul','celeste'],celeste:['celeste','azul'],rojo:['rojo','granate'],granate:['granate','rojo'],blanco:['blanco','gris'],gris:['gris','blanco'],verde:['verde','turquesa'],turquesa:['turquesa','verde']},parecidos=c=>[...(PAR[c]||[c])];
+const base=id=>{const c=gk[id]?nombrar(gk[id].tela):'verde';return{etiqueta:t('usual'),tipo:2,activa:true,color:c,evitar:parecidos(c),propios:false}};
+const libres=yo=>[12,22,32,52,62,72,82,92,42].filter(n=>!(A()?.opciones||[]).some(x=>x!==yo&&x.tipo===n));
+const aviso=x=>{$('#av').textContent=x||''};
+function estado(){if(!kits||!lua){$('#est').textContent=t('tagline');return}const n=Object.values(datos.arqueros).filter(c=>c.opciones.some(o=>o.activa&&o.tipo!==2)).length;$('#est').innerHTML=t('status')(Object.keys(U).length,n)+(sucio?` · <b>${t('unsaved')}</b>`:'')}
+function cambio(){const antes=sucio;sucio=true;aviso();estado();if(!antes)HOST?.postMessage({type:'dirty',value:true})}
+function zona(){$('#zona').innerHTML=`<h2>${t('drop')}</h2><p>${t('dropSub')}</p><button class="b pri" id="elige">${t('pick')}</button><ul class="arch">${[[kits,'teamkits','fTeamkits'],[lua,'player.lua','fLua'],[hayCopas,'competitionkits','fComp'],[Object.keys(equipos).length,'teams','fTeams']].map(([o,n,d])=>`<li class="${o?'ok':''}"><b>${n}</b><span>${o?t('loaded'):t(d)}</span></li>`).join('')}</ul>`;$('#elige').onclick=()=>$('#inp').click()}
+async function recibir(fs){const mal=[];for(const f of fs){const x=decodificar(await f.arrayBuffer());
+  if(x.includes(FUN)){if(!valido(x)){mal.push(f.name+': '+t('eAnchor'));continue}let d=null;try{d=leerDatos(x)}catch{mal.push(f.name+': '+t('eData'))}
+   if(d){if(sucio&&!confirm(t('askReplace')))continue;datos=d;sucio=false}else if(/^local ARQUEROS/m.test(x))mal.push(t('eHand'));lua=x;continue}
+  const T=tabla(x),h=c=>T.cols.includes(c);
+  if(h('teamcolorprimr')&&h('teamkittypetechid')){kits=true;({U,gk}=leerKits(T));estilos=leerEstilos(T)}
+  else if(h('competitionid')&&h('numberfonttype')){copas=leerCopas(T);hayCopas=true}
+  else if(h('teamname')&&h('teamid'))for(const r of T.filas)equipos[r.teamid]=r.teamname;
+  else mal.push(f.name+': '+t('eUnknown'))}
+ aviso(mal.join('. '));if(kits&&!U[sel])sel=+Object.keys(U)[0];todo();$('#lista [aria-current=true]')?.scrollIntoView({block:'center'})}
+function todo(){document.documentElement.lang=idioma;$('#lang').value=idioma;$('#abre').textContent=t('open');$('#baja').textContent=t('save');$('#tema').textContent=document.documentElement.dataset.tema==='dark'?t('light'):t('dark');$('#busca').placeholder=t('search');$('#busca').setAttribute('aria-label',t('search'));$('#miosT').textContent=t('onlyMine');
+ const ok=kits&&!!lua;zona();estado();$('#carga').hidden=ok;$('#app').hidden=!ok;$('#baja').disabled=!ok;if(ok){lista();pinta()}}
+function lista(){const q=asc($('#busca').value).toLowerCase().trim(),m=$('#mios').checked;const ids=Object.keys(U).filter(i=>(!m||datos.arqueros[i])&&(!q||i===q||asc(nombre(i)).toLowerCase().includes(q)));
+ $('#lista').innerHTML=ids.map(i=>{const n=datos.arqueros[i]?.opciones.length;return`<button data-id="${i}" aria-current="${i==sel}"><span>${i}: ${E(nombre(i))}</span>${n?`<em>${n} GK</em>`:''}</button>`}).join('')||`<p>${t('noClub')}</p>`}
+function pinta(){const a=A();if(vista!=='kits'&&vista!=='nuevo'&&(!a||(vista!=='orden'&&!O())))vista='kits';
+ const it=(v,x,e='',c='')=>`<button data-v="${v}" class="${c}" aria-current="${vista===v}">${x}${e?`<em>${e}</em>`:''}</button>`;
+ $('#partes').innerHTML=it('kits',`<span>${t('outfield')}</span>`)+(a?it('orden',`<span>${t('which')}</span>`)+a.opciones.map(o=>it('gk'+o.tipo,`<i style="background:${tono(o)}"></i><span>GK ${o.tipo}: ${E(o.etiqueta)}</span>`,o.activa?'':t('off'))).join(''):'')+it('nuevo',`<span>${t('add')}</span>`,'','mas');
+ $('#m').innerHTML=vista==='kits'?vKits():vista==='orden'?vOrden():vista==='nuevo'?vNuevo():vGk();if(vista==='orden')probar()}
+const tit=(x,b='')=>`<div class="tit"><h2>${E(nombre(sel))} · ${x}</h2>${b}</div>`;
+function vKits(){const k=U[sel];return tit(t('outfield'))+`<section><p>${t('outfieldHelp')}</p><div class="unis">${Object.keys(k).map(x=>{const c=coloresDe(datos,U,sel,x),m=datos.correcciones[sel]?.[x];return`<button class="uni ${m?'cor':''}" data-uni="${x}" aria-expanded="${ab===x}">${cam(k[x].hex[0],k[x].auto.length>1?k[x].hex[1]:'')}<b>${cj(c)}</b><small>${tn(x)}${m?', '+t('fixed'):''}</small></button>`}).join('')}</div>
+ ${ab&&k[ab]?`<div class="edit"><p><b>${tn(ab)}</b>: ${t('pickColors')} ${datos.correcciones[sel]?.[ab]?`<button class="b" id="auto">${t('auto')}</button>`:''}</p>${chips(coloresDe(datos,U,sel,ab),'data-cor')}</div>`:''}</section><section><div class="g"><label>${t('clubName')}<input type="text" id="nom" value="${E(nombre(sel))}"></label></div></section>`}
+function vNuevo(){return tit(t('newTitle'))+`<section>${libres().length?`<p>${t('newHelp')}</p><div class="ch">${Object.keys(COLORES).map(c=>`<button data-nuevo="${c}"><i style="background:${COLORES[c]}"></i>${cn(c)}</button>`).join('')}</div>`:`<p>${t('noFree')}</p>`}</section>`}
+const compN=c=>COMPS[c]||`${t('comp')} ${c}`;
+function vGk(){const o=O(),F=o.fuentes||{};if(ficha&&!F[ficha])ficha='';const c=ficha?F[ficha]:o.normal;
+ const num=(z,s,w)=>`<div class="sub"><h3>${s}</h3><div class="g"><label>${t('font')}<input type="number" min="1" max="9999" list="fl" placeholder="${t('same')}" data-fue="${w}" value="${z.fuente??''}"></label>${NUM.map((x,i)=>`<div>${t('color')} (${i+1})${hex(z[x],`data-z="${w}" data-x="${x}"`,`${s}, ${t('color')} ${i+1}`)}</div>`).join('')}</div></div>`;
+ const fs=new Set();for(const e of[estilos[sel],...Object.values(copas[sel]||{})])for(const z of[e?.cam,e?.pan])for(const x of Object.values(z||{}))if(x.fuente)fs.add(x.fuente);
+ return tit(`GK ${o.tipo} ${E(o.etiqueta)}`,`<button class="b" id="cop" title="${t('copyTip')}" ${o.propios?'':'disabled'}>${t('copy')}</button><button class="b" id="peg" ${porta?'':'disabled'}>${t('paste')}</button>${o.tipo===2?'':`<button class="b" id="qui">${t('remove')}</button>`}`)+
+ `<section><h3>${t('sKit')}</h3><div class="g"><label>${t('label')}<input type="text" data-op="etiqueta" value="${E(o.etiqueta)}"></label><label>${t('kitNo')}<select data-op="tipo" ${o.tipo===2?'disabled':''}>${[...new Set([o.tipo,...(o.tipo===2?[]:libres(o))])].sort((a,b)=>a-b).map(n=>`<option value="${n}" ${n===o.tipo?'selected':''}>${n}${n===42?t('maybe42'):''}</option>`).join('')}</select></label><label title="${t('collarTip')}">${t('collar')}<input type="number" min="0" max="99" placeholder="${t('same')}" data-op="cuello" value="${o.cuello??''}"></label><div>${t('shirtColor')}${hex(tono(o),'data-op="tono"',t('shirtColor'))}</div>${o.tipo===2?'':`<div>${t('texture')}<label class="ck" style="min-height:28px"><input type="checkbox" data-op="activa" ${o.activa?'checked':''}>${t('textureIn')}</label></div>`}</div></section>
+ <section><h3>${t('sAvoid')}</h3>${chips(o.evitar,'data-ev')}</section>
+ <section><h3>${t('sNumbers')}</h3><label class="ck"><input type="checkbox" data-op="propios" ${o.propios?'checked':''}>${t('own')}</label>${o.propios&&c?`<div class="tabs" role="tablist"><button role="tab" data-f="" aria-selected="${!ficha}">${t('league')}</button>${Object.keys(F).map(n=>`<button role="tab" data-f="${n}" aria-selected="${ficha===n}">${t('font')} ${n}</button>`).join('')}</div>
+ ${ficha&&copas[sel]?.[ficha]?`<p class="ay" style="margin:9px 0 0">${t('appliesTo')} ${copas[sel][ficha].comps.map(compN).join(', ')}.</p>`:''}<div class="fila" style="margin-top:10px">${t('fill')}<button class="b" data-ll="claro">${t('lightN')}</button><button class="b" data-ll="oscuro">${t('darkN')}</button>${Object.keys(F).length?`<button class="b" id="tod" style="margin-left:12px">${t('toAll')}</button>`:''}</div>
+ ${num(c,t('sShirt'),'cam')}${num(c.pantalon,t('sShorts'),'pan')}<div class="sub"><h3>${t('sName')}</h3><div class="g"><div>${t('color')}${hex(c.nombre,'data-z="cam" data-x="nombre"',t('sName'))}</div><div>${t('outline')}${hex(c.nombreBorde,'data-z="cam" data-x="nombreBorde"',t('sName')+', '+t('outline'))}</div></div></div><datalist id="fl">${[...fs].map(x=>`<option value="${x}">`).join('')}</datalist>`:`<p class="ay" style="margin-top:8px">${t('ownHelp')}</p>`}</section>`}
+function vOrden(){const a=A(),k=U[sel],fila=(x,n,r)=>`<tr><th>${n}</th><td><select data-modo-k="${x}" aria-label="${n}">${x!==''?`<option value="">${t('general')}</option>`:''}<option value="o" ${r&&!r.azar?'selected':''}>${t('inOrder')}</option><option value="a" ${r?.azar?'selected':''}>${t('random')}</option></select></td><td>${r?`<input type="text" data-ord="${x}" aria-label="${n}, GK" value="${r.orden.join(', ')}">`:''}</td></tr>`;
+ const kitsDe=(id,v)=>Object.keys(U[id]).map(x=>`<option value="${x}" ${x===v?'selected':''}>${tn(x)}: ${cj(coloresDe(datos,U,id,x))}</option>`).join('');
+ return tit(t('which'))+`<section><p>${t('orderHelp')}</p><p>${t('orderHelp2')}</p><div class="ley">${a.opciones.map(o=>`<span><i class="mini" style="background:${tono(o)}"></i> <b>${o.tipo}</b> ${E(o.etiqueta)}${o.activa?'':` (${t('off')})`}</span>`).join('')}</div><div class="tw" style="margin-top:10px"><table>${fila('',t('general'),a)}${Object.keys(k).map(x=>fila(x,`${tn(x)}, ${cj(coloresDe(datos,U,sel,x))}`,a.porKit[x])).join('')}</table></div><div id="eo" role="alert"></div></section>
+ <section><h3>${t('test')}</h3><div class="g" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"><label>${E(nombre(sel))}, ${t('wearing')}<select id="pt" style="max-width:100%">${kitsDe(sel,pr.t)}</select></label><label>${t('rival')}<select id="prr" style="max-width:100%">${Object.keys(U).filter(x=>x!=sel).map(x=>`<option value="${x}" ${x===pr.r?'selected':''}>${x}: ${E(nombre(x))}</option>`).join('')}</select></label><label>${t('rival')}, ${t('wearing')}<select id="prt" style="max-width:100%"></select></label></div><div id="res" aria-live="polite"></div></section>`}
+function probar(){pr.t=$('#pt').value;pr.r=$('#prr').value;const R=U[pr.r];if(!R[pr.rt])pr.rt=Object.keys(R)[0];$('#prt').innerHTML=Object.keys(R).map(x=>`<option value="${x}" ${x===pr.rt?'selected':''}>${tn(x)}: ${cj(coloresDe(datos,U,pr.r,x))}</option>`).join('');
+ const s=simular(datos,U,sel,pr.t,pr.r,pr.rt),o=s.elegida;$('#res').innerHTML=cam(tono(o))+`<div>${s.azar?t('draw')+' '+s.partes.map(([x,p])=>`<b>${E(x.etiqueta)}</b> ${p}%`).join(', ')+'.':t('comes')(E(o.etiqueta),o.tipo)}${s.ok.length?'':' '+t('allClash')}</div>`}
+const clon=x=>structuredClone(x);
+function rellenar(o,m){o.normal=estilo(estilos[sel],m);o.fuentes=Object.fromEntries(Object.entries(copas[sel]||{}).map(([k,e])=>[k,estilo(e,m)]))}
+function propios(o){if(o.normal)return;if(o.tipo===2&&gk[sel]){const{tela,...g}=gk[sel];o.normal=clon(g);o.fuentes=Object.fromEntries(Object.entries(copas[sel]||{}).map(([k,c])=>[k,clon(c.gk)]))}else rellenar(o,hsl(tono(o))[2]>.5?'oscuro':'claro')}
+const foco=s=>$(s)?.focus();
+$('#lista').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.id;ab=null;ficha='';if(vista==='nuevo')vista='kits';document.querySelectorAll('#lista button').forEach(x=>x.setAttribute('aria-current',x===b));pinta();$('#m').scrollTop=0};
+$('#partes').onclick=e=>{const b=e.target.closest('button');if(!b)return;vista=b.dataset.v;ficha='';pinta();$('#m').scrollTop=0;foco(`#partes [data-v="${vista}"]`)};
+$('#m').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,o=O();
+ if(d.uni){ab=ab===d.uni?null:d.uni;pinta();foco(`[data-uni="${d.uni}"]`);return}
+ if('f'in d){ficha=d.f;pinta();foco(`[data-f="${d.f}"]`);return}
+ if(b.id==='cop'){porta=clon({normal:o.normal,fuentes:o.fuentes||{}});pinta();aviso(`${t('copied')} ${nombre(sel)}, GK ${o.tipo} ${o.etiqueta}.`);foco('#cop');return}
+ let msg='';
+ if(b.id==='auto')delete datos.correcciones[sel][ab];
+ else if(d.nuevo){const c=d.nuevo,a=datos.arqueros[sel]??={azar:false,orden:[2],porKit:{},opciones:[base(sel)]},x=cn(c),n={etiqueta:x[0].toUpperCase()+x.slice(1),tipo:libres()[0],activa:false,color:c,evitar:parecidos(c),propios:true};propios(n);a.opciones.push(n);a.orden.push(n.tipo);vista='gk'+n.tipo;ficha=''}
+ else if(b.id==='peg'){o.normal=clon(porta.normal);o.fuentes=Object.fromEntries(Object.keys(copas[sel]||o.fuentes||{}).map(k=>[k,clon(porta.fuentes[k]||porta.normal)]));o.propios=true;msg=t('pasted')}
+ else if(b.id==='tod'){const c=ficha?o.fuentes[ficha]:o.normal;o.normal=clon(c);for(const k of Object.keys(o.fuentes))o.fuentes[k]=clon(c);msg=t('toAllDone')}
+ else if(b.id==='qui'){if(!confirm(t('askRemove')(o.etiqueta)))return;const a=A(),f=l=>l.filter(x=>x!==o.tipo);a.opciones=a.opciones.filter(x=>x!==o);a.orden=f(a.orden);if(!a.orden.length)a.orden=a.opciones.map(x=>x.tipo);for(const[k,x]of Object.entries(a.porKit)){x.orden=f(x.orden);if(!x.orden.length)delete a.porKit[k]}if(a.opciones.length===1&&!a.opciones[0].propios)delete datos.arqueros[sel];vista='kits'}
+ else if(d.ll){const c=estilo(ficha?copas[sel]?.[ficha]:estilos[sel],d.ll);if(ficha)o.fuentes[ficha]=c;else o.normal=c}
+ else return;cambio();lista();pinta();if(msg)aviso(msg);if(d.ll)foco(`[data-ll="${d.ll}"]`)});
+$('#m').addEventListener('change',e=>{const x=e.target,d=x.dataset,o=O(),a=A();
+ const color=()=>{const v=x.value.trim().replace(/^#?/,'#').toLowerCase();return/^#[0-9a-f]{6}$/.test(v)?v:null};
+ if(['pt','prr','prt'].includes(x.id)){if(x.id==='prt')pr.rt=x.value;probar();return}
+ if(x.id==='nom'){const v=x.value.trim();if(v)datos.nombres[sel]=v;else delete datos.nombres[sel];cambio();lista();pinta();return}
+ if('cor'in d){const l=[...document.querySelectorAll('[data-cor]:checked')].map(y=>y.value);if(!l.length){x.checked=true;return}(datos.correcciones[sel]??={})[ab]=l;cambio();pinta();foco(`[data-cor][value="${x.value}"]`);return}
+ if('modoK'in d){const k=d.modoK;if(k==='')a.azar=x.value==='a';else if(!x.value)delete a.porKit[k];else(a.porKit[k]??={orden:[...a.orden]}).azar=x.value==='a';cambio();pinta();foco(`[data-modo-k="${k}"]`);return}
+ if('ord'in d){const r=d.ord===''?a:a.porKit[d.ord],l=(x.value.match(/\d+/g)||[]).map(Number),mal=[...new Set(l.filter(n=>!a.opciones.some(y=>y.tipo===n)))];if(!l.length||mal.length){$('#eo').textContent=mal.length?t('noGk')(mal):t('emptyList');x.value=r.orden.join(', ');return}$('#eo').textContent='';r.orden=l;x.value=l.join(', ');cambio();probar();return}
+ if('ev'in d){o.evitar=[...document.querySelectorAll('[data-ev]:checked')].map(y=>y.value);cambio();return}
+ if('z'in d){const c=ficha?o.fuentes[ficha]:o.normal,z=d.z==='pan'?c.pantalon:c,v=color();if(v){z[d.x]=v;cambio()}x.closest('.hx').querySelectorAll('input').forEach(y=>y.value=z[d.x]);return}
+ if('fue'in d){const c=ficha?o.fuentes[ficha]:o.normal,z=d.fue==='pan'?c.pantalon:c,v=Math.trunc(+x.value);z.fuente=v>0?v:null;x.value=v>0?v:'';cambio();return}
+ if(d.op==='etiqueta')o.etiqueta=x.value.trim()||'GK '+o.tipo;
+ else if(d.op==='tipo'){const v=o.tipo,n=+x.value,f=l=>l.map(y=>y===v?n:y);a.orden=f(a.orden);for(const y of Object.values(a.porKit))y.orden=f(y.orden);o.tipo=n;vista='gk'+n}
+ else if(d.op==='cuello'){const s=x.value.trim(),n=Math.trunc(+s);if(s!==''&&n>=0&&n<=99)o.cuello=n;else delete o.cuello}
+ else if(d.op==='tono'){const v=color();if(v)o.tono=v}
+ else if(d.op==='activa')o.activa=x.checked;
+ else if(d.op==='propios'){o.propios=x.checked;if(x.checked)propios(o)}
+ else return;cambio();pinta();foco(`#m [data-op="${d.op}"]`)});
+$('#busca').oninput=lista;$('#mios').onchange=lista;$('#abre').onclick=()=>$('#inp').click();$('#inp').onchange=e=>{recibir([...e.target.files]);e.target.value=''};
+$('#lang').onchange=e=>{idioma=e.target.value;guarda.pon('lang',idioma);aviso();todo()};
+$('#tema').onclick=()=>{const d=document.documentElement.dataset,v=d.tema==='dark'?'light':'dark';d.tema=v;guarda.pon('theme',v);$('#tema').textContent=v==='dark'?t('light'):t('dark')};document.documentElement.dataset.tema=guarda.lee('theme')||'light';
+addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('sobre')});addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('sobre')});addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('sobre');recibir([...e.dataTransfer.files])});
+addEventListener('beforeunload',e=>{if(sucio)e.preventDefault()});
+function guardado(){sucio=false;estado();aviso(t('saved'))}
+$('#baja').onclick=()=>{let s;try{s=armar(lua,datos,U,nombre,MOTOR)}catch(e){aviso(t('eBuild')+' '+e.message);return}lua=s;
+ if(HOST){HOST.postMessage({type:'save',content:s});return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s]));a.download='player.lua';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);guardado()};
+// Desktop app (WebView2). In: {type:'files',files:[{name,base64}]}, {type:'saved'}, {type:'error',message}. Out: {type:'ready'}, {type:'save',content}, {type:'dirty',value}
+HOST?.addEventListener('message',({data:d})=>{if(d.type==='files')recibir(d.files.map(f=>new File([Uint8Array.from(atob(f.base64),c=>c.charCodeAt(0))],f.name)));else if(d.type==='saved')guardado();else if(d.type==='error')aviso(d.message)});
+todo();HOST?.postMessage({type:'ready'});
+</script></body></html>
