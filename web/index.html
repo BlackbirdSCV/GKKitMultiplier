@@ -168,13 +168,14 @@ const aviso=x=>{$('#av').textContent=x||''};
 function estado(){if(!kits||!lua){$('#est').textContent=t('tagline');return}const n=Object.values(datos.arqueros).filter(c=>c.opciones.some(o=>o.activa&&o.tipo!==2)).length;$('#est').innerHTML=t('status')(Object.keys(U).length,n)+(sucio?` · <b>${t('unsaved')}</b>`:'')}
 function cambio(){const antes=sucio;sucio=true;aviso();estado();if(!antes)HOST?.postMessage({type:'dirty',value:true})}
 function zona(){$('#zona').innerHTML=`<h2>${t('drop')}</h2><p>${t('dropSub')}</p><button class="b pri" id="elige">${t('pick')}</button><ul class="arch">${[[kits,'teamkits','fTeamkits'],[lua,'player.lua','fLua'],[hayCopas,'competitionkits','fComp'],[Object.keys(equipos).length,'teams','fTeams']].map(([o,n,d])=>`<li class="${o?'ok':''}"><b>${n}</b><span>${o?t('loaded'):t(d)}</span></li>`).join('')}</ul>`;$('#elige').onclick=()=>$('#inp').click()}
-async function recibir(fs){const mal=[];for(const f of fs){const x=decodificar(await f.arrayBuffer());
+function copia(name,buf){const b=new Uint8Array(buf);let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode(...b.subarray(i,i+32768));HOST.postMessage({type:'import',name,base64:btoa(s)})}
+async function recibir(fs,deApp){const mal=[],guardaEn=(n,b)=>{if(HOST&&!deApp)copia(n,b)};for(const f of fs){const buf=await f.arrayBuffer(),x=decodificar(buf);
   if(x.includes(FUN)){if(!valido(x)){mal.push(f.name+': '+t('eAnchor'));continue}let d=null;try{d=leerDatos(x)}catch{mal.push(f.name+': '+t('eData'))}
-   if(d){if(sucio&&!confirm(t('askReplace')))continue;datos=d;sucio=false}else if(/^local ARQUEROS/m.test(x))mal.push(t('eHand'));lua=x;continue}
+   if(d){if(sucio&&!confirm(t('askReplace')))continue;datos=d;sucio=false}else if(/^local ARQUEROS/m.test(x))mal.push(t('eHand'));lua=x;guardaEn('player.lua',buf);continue}
   const T=tabla(x),h=c=>T.cols.includes(c);
-  if(h('teamcolorprimr')&&h('teamkittypetechid')){kits=true;({U,gk}=leerKits(T));estilos=leerEstilos(T)}
-  else if(h('competitionid')&&h('numberfonttype')){copas=leerCopas(T);hayCopas=true}
-  else if(h('teamname')&&h('teamid'))for(const r of T.filas)equipos[r.teamid]=r.teamname;
+  if(h('teamcolorprimr')&&h('teamkittypetechid')){kits=true;({U,gk}=leerKits(T));estilos=leerEstilos(T);guardaEn('teamkits.txt',buf)}
+  else if(h('competitionid')&&h('numberfonttype')){copas=leerCopas(T);hayCopas=true;guardaEn('competitionkits.txt',buf)}
+  else if(h('teamname')&&h('teamid')){for(const r of T.filas)equipos[r.teamid]=r.teamname;guardaEn('teams.txt',buf)}
   else mal.push(f.name+': '+t('eUnknown'))}
  aviso(mal.join('. '));if(kits&&!U[sel])sel=+Object.keys(U)[0];todo();$('#lista [aria-current=true]')?.scrollIntoView({block:'center'})}
 function todo(){document.documentElement.lang=idioma;$('#lang').value=idioma;$('#abre').textContent=t('open');$('#baja').textContent=t('save');$('#tema').textContent=document.documentElement.dataset.tema==='dark'?t('light'):t('dark');$('#busca').placeholder=t('search');$('#busca').setAttribute('aria-label',t('search'));$('#miosT').textContent=t('onlyMine');
@@ -249,7 +250,7 @@ function guardado(){sucio=false;estado();aviso(t('saved'))}
 $('#baja').onclick=()=>{let s;try{s=armar(lua,datos,U,nombre,MOTOR)}catch(e){aviso(t('eBuild')+' '+e.message);return}lua=s;
  if(HOST){HOST.postMessage({type:'save',content:s});return}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s]));a.download='player.lua';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);guardado()};
-// Desktop app (WebView2). In: {type:'files',files:[{name,base64}]}, {type:'saved'}, {type:'error',message}. Out: {type:'ready'}, {type:'save',content}, {type:'dirty',value}
-HOST?.addEventListener('message',({data:d})=>{if(d.type==='files')recibir(d.files.map(f=>new File([Uint8Array.from(atob(f.base64),c=>c.charCodeAt(0))],f.name)));else if(d.type==='saved')guardado();else if(d.type==='error')aviso(d.message)});
+// Desktop app (WebView2). In: {type:'files',files:[{name,base64}]}, {type:'saved'}, {type:'error',message}. Out: {type:'ready'}, {type:'save',content}, {type:'dirty',value}, {type:'import',name,base64}
+HOST?.addEventListener('message',({data:d})=>{if(d.type==='files')recibir(d.files.map(f=>new File([Uint8Array.from(atob(f.base64),c=>c.charCodeAt(0))],f.name)),true);else if(d.type==='saved')guardado();else if(d.type==='error')aviso(d.message)});
 todo();HOST?.postMessage({type:'ready'});
 </script></body></html>

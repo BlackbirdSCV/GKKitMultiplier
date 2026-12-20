@@ -34,36 +34,63 @@ public partial class Form1 : Form
         using JsonDocument mensaje = JsonDocument.Parse(e.WebMessageAsJson);
         string? tipo = mensaje.RootElement.GetProperty("type").GetString();
 
-        if (tipo == "save")
+        try
         {
-            string? contenido = mensaje.RootElement.GetProperty("content").GetString();
-
-            string carpeta = Path.Combine(AppContext.BaseDirectory, "files");
-            Directory.CreateDirectory(carpeta);
-            string destino = Path.Combine(carpeta, "player.lua");
-
-            if (original == null && File.Exists(destino))
+        
+            if (tipo == "save")
             {
-               original = File.ReadAllBytes(destino);
+                string? contenido = mensaje.RootElement.GetProperty("content").GetString();
+
+                string carpeta = Path.Combine(AppContext.BaseDirectory, "files");
+                Directory.CreateDirectory(carpeta);
+                string destino = Path.Combine(carpeta, "player.lua");
+
+                if (original == null && File.Exists(destino))
+                {
+                original = File.ReadAllBytes(destino);
+                }
+
+                if (original != null)
+                {
+                    File.WriteAllBytes(destino + ".bak", original);
+                }
+
+                File.WriteAllText(destino, contenido);
+                hayCambios = false;
+                web.CoreWebView2.PostWebMessageAsJson("{\"type\":\"saved\"}");
+            }
+            else if (tipo == "ready")
+            {
+                EnviarArchivos();
             }
 
-            if (original != null)
+            else if (tipo == "dirty")
             {
-                File.WriteAllBytes(destino + ".bak", original);
+                hayCambios = true;
             }
 
-            File.WriteAllText(destino, contenido);
-            hayCambios = false;
-            web.CoreWebView2.PostWebMessageAsJson("{\"type\":\"saved\"}");
-        }
-        else if (tipo == "ready")
-        {
-            EnviarArchivos();
+            else if (tipo == "import")
+            {
+                string nombre = Path.GetFileName(mensaje.RootElement.GetProperty("name").GetString()!);
+                byte[] datos = Convert.FromBase64String(mensaje.RootElement.GetProperty("base64").GetString()!);
+
+                string carpeta = Path.Combine(AppContext.BaseDirectory, "files");
+                Directory.CreateDirectory(carpeta);
+                string destino = Path.Combine(carpeta, nombre);
+
+                if (nombre == "player.lua" && File.Exists(destino))
+                {
+                    return;
+                }
+
+                File.WriteAllBytes(destino, datos);
+            }
         }
 
-        else if (tipo == "dirty")
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            hayCambios = true;
+            string aviso = JsonSerializer.Serialize(new { type = "error", message = ex.Message });
+            web.CoreWebView2.PostWebMessageAsJson(aviso);
         }
     }
 
