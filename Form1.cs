@@ -12,6 +12,7 @@ public partial class Form1 : Form
     {
         InitializeComponent();
         Text = "GK Kit Multiplier";
+        Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         ClientSize = new Size(1280, 800);
         MinimumSize = new Size(900, 600);
         StartPosition = FormStartPosition.CenterScreen;
